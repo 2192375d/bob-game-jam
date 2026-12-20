@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bnwcd2uvyfb33"]
+
+[ext_resource type="Script" uid="uid://dlo1wtnyljm7q" path="res://script/menu.gd" id="1_e5g8k"]
+
+[node name="menu" type="CanvasLayer" unique_id=1911992654]
+script = ExtResource("1_e5g8k")
+
+[node name="Label" type="Label" parent="." unique_id=549354354]
+offset_left = 194.0
+offset_top = 54.0
+offset_right = 1024.0
+offset_bottom = 183.0
+theme_override_font_sizes/font_size = 70
+text = "I DON'T HAVE A TITLE"
+
+[node name="Button" type="Button" parent="." unique_id=1927066367]
+offset_left = 380.0
+offset_top = 314.0
+offset_right = 709.0
+offset_bottom = 425.0
+theme_override_font_sizes/font_size = 50
+text = "START"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
