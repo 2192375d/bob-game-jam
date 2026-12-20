@@ -1,3 +1,24 @@
 [gd_scene format=3 uid="uid://6xhyg5gcmsre"]
 
+[ext_resource type="Script" uid="uid://skcyen8e1qhm" path="res://scene/game.gd" id="1_5kiuu"]
+
+[sub_resource type="Gradient" id="Gradient_n4st5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ssvtb"]
+gradient = SubResource("Gradient_n4st5")
+
 [node name="game" type="Node2D" unique_id=1612108846]
+script = ExtResource("1_5kiuu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1841477319]
+scale = Vector2(2.9257813, 308.5)
+texture = SubResource("GradientTexture1D_ssvtb")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=177255815]
+
+[node name="elexir_timer" type="Timer" parent="." unique_id=845982383]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="elexir_timer" to="." method="_on_elexir_timer_timeout"]

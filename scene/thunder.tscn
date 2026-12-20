@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bmforvf228fer"]
+
+[ext_resource type="Script" uid="uid://d2u1ticb65j44" path="res://thunder.gd" id="1_oqol1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ux1y0"]
+radius = 41.04875
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ssvtb"]
+radius = 43.046486
+
+[node name="thunder" type="Area2D" unique_id=1822476089]
+script = ExtResource("1_oqol1")
+
+[node name="damage" type="CollisionShape2D" parent="." unique_id=169661649]
+shape = SubResource("CircleShape2D_ux1y0")
+
+[node name="warning" type="CollisionShape2D" parent="." unique_id=325141475]
+shape = SubResource("CircleShape2D_ssvtb")
+
+[node name="Timer" type="Timer" parent="." unique_id=1794144820]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
