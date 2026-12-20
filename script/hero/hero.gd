@@ -1,6 +1,7 @@
 class_name Hero
 extends CharacterBody2D
 
+var PV = 1
 @export var state_machine: HeroStateMachine
 @export var intent_machine: HeroIntentMachine
 
@@ -17,3 +18,10 @@ func _physics_process(delta: float) -> void:
 	intent_machine.physics_process(delta)
 	state_machine.physics_process(delta)
 	move_and_slide()
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Attack"):
+		Global.hit(PV , area.damage)
+		if PV <= 0:
+			queue_free()

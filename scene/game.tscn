@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://6xhyg5gcmsre"]
 
 [ext_resource type="Script" uid="uid://skcyen8e1qhm" path="res://scene/game.gd" id="1_5kiuu"]
+[ext_resource type="PackedScene" uid="uid://ndlo5k1bix5u" path="res://scene/hero/hero.tscn" id="2_dbls1"]
 
 [sub_resource type="Gradient" id="Gradient_n4st5"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -20,5 +21,7 @@ texture = SubResource("GradientTexture1D_ssvtb")
 [node name="elexir_timer" type="Timer" parent="." unique_id=845982383]
 wait_time = 2.0
 autostart = true
+
+[node name="Hero" parent="." unique_id=1687069362 instance=ExtResource("2_dbls1")]
 
 [connection signal="timeout" from="elexir_timer" to="." method="_on_elexir_timer_timeout"]
