@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2wquhvdgfrxv"
-path="res://.godot/imported/2026-12-20<00-21-38>.png-4376f6315ac5e4a7cd0819882034685b.ctex"
+path="res://.godot/imported/hero-idle.png-0d45ebd9e497c1c317364c9a5dc38427.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/hero/2026-12-20<00-21-38>.png"
-dest_files=["res://.godot/imported/2026-12-20<00-21-38>.png-4376f6315ac5e4a7cd0819882034685b.ctex"]
+source_file="res://asset/hero/hero-idle.png"
+dest_files=["res://.godot/imported/hero-idle.png-0d45ebd9e497c1c317364c9a5dc38427.ctex"]
 
 [params]
 

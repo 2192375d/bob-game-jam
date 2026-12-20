@@ -6,9 +6,9 @@
 [ext_resource type="Script" uid="uid://di0x46pcaa12p" path="res://script/hero/states/move_state.gd" id="5_move"]
 [ext_resource type="Script" uid="uid://cilrhruu3a3ri" path="res://script/hero/states/roll_state.gd" id="6_roll"]
 [ext_resource type="Script" uid="uid://braojow13i8fl" path="res://script/hero/intents/intent_machine.gd" id="7_intent_machine"]
-[ext_resource type="Texture2D" uid="uid://d2wquhvdgfrxv" path="res://asset/hero/2026-12-20<00-21-38>.png" id="8_48ybq"]
+[ext_resource type="Texture2D" uid="uid://d2wquhvdgfrxv" path="res://asset/hero/hero-idle.png" id="8_48ybq"]
 [ext_resource type="Script" uid="uid://ciu0muk5eyp88" path="res://script/hero/intents/wander_intent.gd" id="8_wander"]
-[ext_resource type="Texture2D" uid="uid://1fln82jk0iii" path="res://asset/hero/2026-12-20<00-22-04>.png" id="9_1my2w"]
+[ext_resource type="Texture2D" uid="uid://1fln82jk0iii" path="res://asset/hero/hero-walk.png" id="9_1my2w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s5msr"]
 size = Vector2(46, 67)
@@ -82,7 +82,7 @@ intents = {
 [node name="WanderIntent" type="Node" parent="IntentMachine" unique_id=327459083]
 script = ExtResource("8_wander")
 min_direction_duration = 1.3
-max_direction_duration = 1.5999999999999999
+max_direction_duration = 1.6
 min_idle_duration = 1.0
 max_idle_duration = 3.0
 
