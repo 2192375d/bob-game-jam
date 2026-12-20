@@ -11,12 +11,16 @@ radius = 43.046486
 [node name="thunder" type="Area2D" unique_id=1822476089 groups=["Attack"]]
 script = ExtResource("1_oqol1")
 
-[node name="damage" type="CollisionShape2D" parent="." unique_id=169661649 groups=["Attack"]]
+[node name="damage" type="CollisionShape2D" parent="." unique_id=169661649]
 shape = SubResource("CircleShape2D_ux1y0")
-
-[node name="warning" type="CollisionShape2D" parent="." unique_id=325141475 groups=["warning"]]
-shape = SubResource("CircleShape2D_ssvtb")
 
 [node name="Timer" type="Timer" parent="." unique_id=1794144820]
 
+[node name="Area2D" type="Area2D" parent="." unique_id=801177119 groups=["warning"]]
+
+[node name="warning" type="CollisionShape2D" parent="Area2D" unique_id=325141475]
+shape = SubResource("CircleShape2D_ssvtb")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

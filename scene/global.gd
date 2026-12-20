@@ -33,6 +33,3 @@ func buy(price):
 		return true
 	else:
 		return false
-
-func hit(life , damage):
-	life -= damage

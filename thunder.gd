@@ -1,5 +1,5 @@
 extends Area2D
-var damage = 3
+var damages = 3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,4 +11,5 @@ func _ready() -> void:
 
 func _on_timer_timeout() -> void:
 	$damage.set_deferred("disabled" , false)
+	await get_tree().create_timer(0.5).timeout
 	queue_free()

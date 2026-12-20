@@ -32,6 +32,7 @@ project/assembly_name="bob-game-jam"
 
 Attack=""
 warning=""
+hero=""
 
 [physics]
 
