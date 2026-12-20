@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://ndlo5k1bix5u"]
+
+[ext_resource type="Script" uid="uid://f22m7q81n70l" path="res://script/hero/hero.gd" id="1_niayq"]
+[ext_resource type="Script" uid="uid://b7yjjfbsboqdd" path="res://script/hero/states/state_machine.gd" id="3_machine"]
+[ext_resource type="Script" uid="uid://bvri4gg5yhmqc" path="res://script/hero/states/idle_state.gd" id="4_idle"]
+[ext_resource type="Script" uid="uid://di0x46pcaa12p" path="res://script/hero/states/move_state.gd" id="5_move"]
+[ext_resource type="Script" uid="uid://cilrhruu3a3ri" path="res://script/hero/states/roll_state.gd" id="6_roll"]
+[ext_resource type="Script" uid="uid://braojow13i8fl" path="res://script/hero/intents/intent_machine.gd" id="7_intent_machine"]
+[ext_resource type="Texture2D" uid="uid://d2wquhvdgfrxv" path="res://asset/hero/2026-12-20<00-21-38>.png" id="8_48ybq"]
+[ext_resource type="Script" uid="uid://ciu0muk5eyp88" path="res://script/hero/intents/wander_intent.gd" id="8_wander"]
+[ext_resource type="Texture2D" uid="uid://1fln82jk0iii" path="res://asset/hero/2026-12-20<00-22-04>.png" id="9_1my2w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s5msr"]
+size = Vector2(46, 67)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s5msr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_48ybq")
+}],
+"loop": 1,
+"name": &"IDLE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_1my2w")
+}],
+"loop": 1,
+"name": &"MOVE",
+"speed": 5.0
+}]
+
+[node name="Hero" type="CharacterBody2D" unique_id=1687069362 node_paths=PackedStringArray("state_machine", "intent_machine")]
+script = ExtResource("1_niayq")
+state_machine = NodePath("StateMachine")
+intent_machine = NodePath("IntentMachine")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1825602646]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_s5msr")
+
+[node name="StateMachine" type="Node" parent="." unique_id=280996295 node_paths=PackedStringArray("states", "hero", "roll_cooldown_timer")]
+script = ExtResource("3_machine")
+states = {
+1: NodePath("IdleState"),
+2: NodePath("MoveState"),
+3: NodePath("RollState")
+}
+hero = NodePath("..")
+roll_cooldown_timer = NodePath("RollCooldownTimer")
+
+[node name="RollCooldownTimer" type="Timer" parent="StateMachine" unique_id=1975639071]
+process_callback = 0
+one_shot = true
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=611272090 node_paths=PackedStringArray("animation")]
+script = ExtResource("4_idle")
+animation = NodePath("../../AnimatedSprite2D")
+
+[node name="MoveState" type="Node" parent="StateMachine" unique_id=399632928 node_paths=PackedStringArray("animation")]
+script = ExtResource("5_move")
+speed = 70.0
+animation = NodePath("../../AnimatedSprite2D")
+
+[node name="RollState" type="Node" parent="StateMachine" unique_id=705821942 node_paths=PackedStringArray("animation")]
+script = ExtResource("6_roll")
+animation = NodePath("../../AnimatedSprite2D")
+
+[node name="Timer" type="Timer" parent="StateMachine/RollState" unique_id=593419895]
+process_callback = 0
+one_shot = true
+
+[node name="IntentMachine" type="Node" parent="." unique_id=1572169123 node_paths=PackedStringArray("state_machine", "intents")]
+script = ExtResource("7_intent_machine")
+state_machine = NodePath("../StateMachine")
+intents = {
+1: NodePath("WanderIntent")
+}
+
+[node name="WanderIntent" type="Node" parent="IntentMachine" unique_id=327459083]
+script = ExtResource("8_wander")
+min_direction_duration = 1.3
+max_direction_duration = 1.5999999999999999
+min_idle_duration = 1.0
+max_idle_duration = 3.0
+
+[node name="IdleTimer" type="Timer" parent="IntentMachine/WanderIntent" unique_id=851593733]
+process_callback = 0
+one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1305811835]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_s5msr")
+animation = &"MOVE"
