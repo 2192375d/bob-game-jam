@@ -26,10 +26,3 @@ func click(objet):
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(objet , "scale" ,Vector2(0.8, 0.8) , 0.2 )
 	tween.tween_property(objet , "scale" ,Vector2(1.3, 1.3) , 0.2 )
-
-func buy(price):
-	if elexir >= price:
-		elexir -= price
-		return true
-	else:
-		return false

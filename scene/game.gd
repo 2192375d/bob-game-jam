@@ -3,7 +3,9 @@ extends Node2D
 var grid_size = Vector2(64 , 64)
 var arena_size = Vector2(749, 311)
 var thunder_scene = preload("res://scene/thunder.tscn")
-# Called when the node enters the scene tree for the first time.
+var saw_scene = preload("res://scene/left_to_right.tscn")
+var traps = [thunder_scene , saw_scene]
+var selected_traps = traps[0]
 func _ready() -> void:
 	pass # Replace with function body.
 
@@ -16,14 +18,29 @@ func get_grid_position(pos):
 	return (pos / grid_size).floor() * grid_size
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("first_slot"):
+		selected_traps = traps[0]
+	elif event.is_action_pressed("second_slot"):
+		selected_traps = traps[1]
 	if event is InputEventMouseButton:
-		if event.pressed and event.button_index ==  MOUSE_BUTTON_LEFT and Global.buy(3):
-			var pos = get_grid_position(get_global_mouse_position())
-			var thunder = thunder_scene.instantiate()
-			thunder.global_position = pos
-			add_child(thunder)
-
+		var verifie = selected_traps.instantiate()
+		if event.pressed and event.button_index ==  MOUSE_BUTTON_LEFT and buy(verifie.price):
+			spawn_trap()
+		else :
+			verifie.queue_free()
+func spawn_trap():
+	var pos = get_grid_position(get_global_mouse_position())
+	var trap = selected_traps.instantiate()
+	trap.global_position = pos
+	add_child(trap)
 
 func _on_elexir_timer_timeout() -> void:
 	if Global.elexir < 10:
 		Global.elexir += 1
+
+func buy(price):
+	if Global.elexir >= price:
+		Global.elexir -= price
+		return true
+	else:
+		return false

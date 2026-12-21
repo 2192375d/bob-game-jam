@@ -23,7 +23,10 @@ func take_damage(damage):
 	PV -= damage
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
+	print("1")
 	if area.is_in_group("Attack"):
-		take_damage(3)
+		print("2")
+		take_damage(area.damages)
+		print(PV)
 		if PV <= 0:
 			queue_free()
