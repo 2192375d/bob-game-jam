@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ddyxslb6cdi83" path="res://asset/god/god_idle2.png" id="4_xlg7c"]
 [ext_resource type="Texture2D" uid="uid://6n5w4jxdcnwr" path="res://asset/god/god_idle3.png" id="5_qpk70"]
 [ext_resource type="Script" uid="uid://d2ufvsmueda33" path="res://script/god.gd" id="6_xlg7c"]
+[ext_resource type="PackedScene" uid="uid://ywbockxl5s16" path="res://scene/spells_ui.tscn" id="7_qpk70"]
 
 [sub_resource type="Gradient" id="Gradient_n4st5"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -48,6 +49,7 @@ wait_time = 2.0
 autostart = true
 
 [node name="Hero" parent="." unique_id=1687069362 instance=ExtResource("2_dbls1")]
+position = Vector2(-1, 10)
 
 [node name="God" type="AnimatedSprite2D" parent="." unique_id=1083235653]
 position = Vector2(-3, -284)
@@ -57,5 +59,7 @@ animation = &"IDLE"
 frame = 2
 frame_progress = 0.2909382
 script = ExtResource("6_xlg7c")
+
+[node name="spells_ui" parent="." unique_id=1390267683 instance=ExtResource("7_qpk70")]
 
 [connection signal="timeout" from="elexir_timer" to="." method="_on_elexir_timer_timeout"]

@@ -7,7 +7,7 @@ var saw_scene = preload("res://scene/left_to_right.tscn")
 var traps = [thunder_scene , saw_scene]
 var selected_traps = traps[0]
 func _ready() -> void:
-	pass # Replace with function body.
+	$spells_ui.animation($spells_ui/BoxContainer/first)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -18,9 +18,15 @@ func get_grid_position(pos):
 	return (pos / grid_size).floor() * grid_size
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("first_slot"):
+	if event.is_action_pressed("first_slot") and selected_traps != traps[0]:
 		selected_traps = traps[0]
-	elif event.is_action_pressed("second_slot"):
+		for spells in $spells_ui/BoxContainer.get_children():
+			$spells_ui.reverse_animation(spells)
+		$spells_ui.animation($spells_ui/BoxContainer/first)
+	elif event.is_action_pressed("second_slot") and selected_traps != traps[1]:
+		for spells in $spells_ui/BoxContainer.get_children():
+			$spells_ui.reverse_animation(spells)
+		$spells_ui.animation($spells_ui/BoxContainer/second)
 		selected_traps = traps[1]
 	if event is InputEventMouseButton:
 		var verifie = selected_traps.instantiate()
@@ -37,10 +43,11 @@ func spawn_trap():
 func _on_elexir_timer_timeout() -> void:
 	if Global.elexir < 10:
 		Global.elexir += 1
-
+		$spells_ui/ProgressBar.value = Global.elexir
 func buy(price):
 	if Global.elexir >= price:
 		Global.elexir -= price
+		$spells_ui/ProgressBar.value = Global.elexir
 		return true
 	else:
 		return false
