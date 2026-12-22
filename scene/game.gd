@@ -43,11 +43,22 @@ func spawn_trap():
 func _on_elexir_timer_timeout() -> void:
 	if Global.elexir < 10:
 		Global.elexir += 1
+		$spells_ui/Label.text = str(Global.elexir)
 		$spells_ui/ProgressBar.value = Global.elexir
 func buy(price):
 	if Global.elexir >= price:
 		Global.elexir -= price
+		$spells_ui/Label.text = str(Global.elexir)
 		$spells_ui/ProgressBar.value = Global.elexir
 		return true
 	else:
 		return false
+
+
+func _on_hero_hit() -> void:
+	var cam = $Camera2D.position
+	var tween = create_tween()
+	tween.tween_property($Camera2D, "position", cam + Vector2(8, -5), 0.04)
+	tween.tween_property($Camera2D, "position", cam + Vector2(-7, 4), 0.04)
+	tween.tween_property($Camera2D, "position", cam + Vector2(4, 2), 0.04)
+	tween.tween_property($Camera2D, "position", cam, 0.04)

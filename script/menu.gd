@@ -17,3 +17,8 @@ func _process(delta: float) -> void:
 func _on_button_pressed() -> void:
 	await get_tree().create_timer(0.5).timeout
 	get_tree().change_scene_to_file("res://scene/game.tscn")
+
+
+func _on_quit_pressed() -> void:
+	await get_tree().create_timer(0.5).timeout
+	get_tree().quit()

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ywbockxl5s16"]
 
 [ext_resource type="Script" uid="uid://bogyy32u80q7d" path="res://scene/spells_ui.gd" id="1_vj87m"]
+[ext_resource type="FontFile" uid="uid://bj5cietbo8t6r" path="res://fonts/MedievalSharp-Regular.ttf" id="2_jl3hi"]
 
 [sub_resource type="Gradient" id="Gradient_7e37x"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -20,7 +21,7 @@ script = ExtResource("1_vj87m")
 
 [node name="BoxContainer" type="BoxContainer" parent="." unique_id=244953061]
 offset_right = 415.0
-offset_bottom = 67.0
+offset_bottom = 69.0
 
 [node name="first" type="Node2D" parent="BoxContainer" unique_id=1961804994]
 
@@ -30,21 +31,25 @@ offset_bottom = 67.0
 texture = SubResource("GradientTexture1D_ux1y0")
 
 [node name="Label" type="Label" parent="BoxContainer/first" unique_id=1351205290]
+texture_filter = 1
 offset_left = 24.0
 offset_top = 42.0
 offset_right = 64.0
 offset_bottom = 101.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_jl3hi")
 theme_override_font_sizes/font_size = 20
 text = "3
 "
 
 [node name="Label2" type="Label" parent="BoxContainer/first" unique_id=313765907]
-offset_left = 54.0
-offset_top = -3.0
-offset_right = 94.0
-offset_bottom = 56.0
+texture_filter = 1
+offset_left = 53.0
+offset_top = 1.0
+offset_right = 93.0
+offset_bottom = 60.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_jl3hi")
 theme_override_font_sizes/font_size = 10
 text = "1
 "
@@ -66,21 +71,24 @@ offset_bottom = 67.0
 texture = SubResource("GradientTexture1D_ux1y0")
 
 [node name="Label" type="Label" parent="BoxContainer/second" unique_id=396447664]
+texture_filter = 1
 offset_left = 23.0
-offset_top = 40.0
+offset_top = 44.0
 offset_right = 63.0
-offset_bottom = 99.0
+offset_bottom = 103.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_jl3hi")
 theme_override_font_sizes/font_size = 20
 text = "4
 "
 
 [node name="Label2" type="Label" parent="BoxContainer/second" unique_id=364994451]
-offset_left = 55.0
-offset_top = -3.0
-offset_right = 95.0
-offset_bottom = 56.0
+texture_filter = 1
+offset_left = 56.0
+offset_right = 96.0
+offset_bottom = 59.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_jl3hi")
 theme_override_font_sizes/font_size = 10
 text = "2
 "
@@ -100,3 +108,12 @@ offset_right = 189.98848
 offset_bottom = 137.0
 rotation = 6.2831855
 show_percentage = false
+
+[node name="Label" type="Label" parent="." unique_id=1734998787]
+offset_left = 201.0
+offset_top = 119.0
+offset_right = 241.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("2_jl3hi")
+theme_override_font_sizes/font_size = 20
+text = "10"

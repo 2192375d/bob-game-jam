@@ -52,6 +52,7 @@ autostart = true
 position = Vector2(-1, 10)
 
 [node name="God" type="AnimatedSprite2D" parent="." unique_id=1083235653]
+texture_filter = 2
 position = Vector2(-3, -284)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_s5msr")
@@ -63,3 +64,4 @@ script = ExtResource("6_xlg7c")
 [node name="spells_ui" parent="." unique_id=1390267683 instance=ExtResource("7_qpk70")]
 
 [connection signal="timeout" from="elexir_timer" to="." method="_on_elexir_timer_timeout"]
+[connection signal="hit" from="Hero" to="." method="_on_hero_hit"]
