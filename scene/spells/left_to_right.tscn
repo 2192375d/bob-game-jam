@@ -1,6 +1,8 @@
-[gd_scene format=3 uid="uid://dbkdd6eoghvcq"]
+[gd_scene format=3 uid="uid://cmclkvul32ovn"]
 
-[ext_resource type="Script" uid="uid://bqsfdf83v1ly" path="res://scene/left_to_right.gd" id="1_q632h"]
+[ext_resource type="Script" uid="uid://bqsfdf83v1ly" path="res://script/spells/left_to_right.gd" id="1_q632h"]
+
+[ext_resource type="Script" path="res://script/spells/attack_warning.gd" id="2_warning"]
 
 [sub_resource type="Gradient" id="Gradient_m3gpv"]
 colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
@@ -9,13 +11,17 @@ colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
 gradient = SubResource("Gradient_m3gpv")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvtb"]
-size = Vector2(80, 32)
+size = Vector2(81, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ux1y0"]
 size = Vector2(159, 40)
 
-[node name="left_to_right" type="Area2D" unique_id=298051878 groups=["Attack"]]
+[node name="left_to_right" type="Area2D" unique_id=298051878 node_paths=PackedStringArray("damage_shape", "warning_timer", "despawn_timer", "direction_ray") groups=["Attack"]]
 script = ExtResource("1_q632h")
+damage_shape = NodePath("damage")
+warning_timer = NodePath("warning_timer")
+despawn_timer = NodePath("despawn_timer")
+direction_ray = NodePath("RayCast2D")
 
 [node name="texture" type="Sprite2D" parent="." unique_id=471184688]
 position = Vector2(0.49999905, -4.7683716e-07)
@@ -23,9 +29,13 @@ scale = Vector2(0.31640625, 32)
 texture = SubResource("GradientTexture1D_ssvtb")
 
 [node name="damage" type="CollisionShape2D" parent="." unique_id=1718444680]
+position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_ssvtb")
+debug_color = Color(0.9754234, 0, 0.4230265, 0.41960785)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1159041218]
+[node name="Area2D" type="Area2D" parent="." unique_id=1159041218 node_paths=PackedStringArray("attack") groups=["warning"]]
+script = ExtResource("2_warning")
+attack = NodePath("..")
 
 [node name="warning1" type="CollisionShape2D" parent="Area2D" unique_id=999319466]
 position = Vector2(-14, 1)
@@ -33,9 +43,13 @@ shape = SubResource("RectangleShape2D_ux1y0")
 
 [node name="warning_timer" type="Timer" parent="." unique_id=1265339001]
 wait_time = 0.5
+one_shot = true
+process_callback = 0
 
 [node name="despawn_timer" type="Timer" parent="." unique_id=1230572986]
 wait_time = 3.0
+one_shot = true
+process_callback = 0
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1017389591]
 target_position = Vector2(-208, 0)

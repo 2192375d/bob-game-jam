@@ -1,6 +1,7 @@
 extends Intent
 
 @export_range(0.0, 1000.0, 1.0, "or_greater") var radius: float = 64.0
+@export_range(0.0, 1000.0, 1.0, "or_greater") var threat_distance: float = 100.0
 @export_range(0.01, 2.0, 0.01, "or_greater") var min_direction_duration: float = 0.1
 @export_range(0.01, 2.0, 0.01, "or_greater") var max_direction_duration: float = 0.25
 
@@ -26,6 +27,11 @@ func process(_delta: float) -> void:
 	pass
 
 func physics_process(delta: float) -> void:
+	if has_nearby_threat(threat_distance):
+		idle_timer.stop()
+		state_machine.request_action(State.StateId.IDLE)
+		exit_requested.emit(IntentId.DODGE)
+		return
 	idle_timer.paused = state_machine.current_state != State.StateId.IDLE and state_machine.current_state != State.StateId.MOVE
 	if idle_timer.paused:
 		return

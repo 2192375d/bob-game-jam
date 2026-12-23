@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ywbockxl5s16"]
 
-[ext_resource type="Script" uid="uid://bogyy32u80q7d" path="res://scene/spells_ui.gd" id="1_vj87m"]
+[ext_resource type="Script" uid="uid://bogyy32u80q7d" path="res://script/spells_ui.gd" id="1_vj87m"]
 [ext_resource type="FontFile" uid="uid://i5p20frqicox" path="res://fonts/CinzelDecorative-Regular.ttf" id="2_7yvtu"]
 [ext_resource type="FontFile" uid="uid://mabq0o06n8eq" path="res://fonts/CinzelDecorative-Bold.ttf" id="3_7yvtu"]
 
