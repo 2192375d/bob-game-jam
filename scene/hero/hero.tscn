@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://d2wquhvdgfrxv" path="res://asset/hero/hero-idle.png" id="8_48ybq"]
 [ext_resource type="Script" uid="uid://ciu0muk5eyp88" path="res://script/hero/intents/wander_intent.gd" id="8_wander"]
 [ext_resource type="Texture2D" uid="uid://1fln82jk0iii" path="res://asset/hero/hero-walk.png" id="9_1my2w"]
+[ext_resource type="Script" uid="uid://c5woloeeaj3mb" path="res://script/hero/intents/dodge_intent.gd" id="10_dodge"]
+[ext_resource type="Script" uid="uid://csurlt6vo6ln3" path="res://script/hero/threat_reader.gd" id="11_threat_reader"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvtb"]
 size = Vector2(48, 70)
@@ -35,14 +37,19 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Hero" type="CharacterBody2D" unique_id=1687069362 node_paths=PackedStringArray("state_machine", "intent_machine") groups=["hero"]]
+[node name="Hero" type="CharacterBody2D" unique_id=1687069362 node_paths=PackedStringArray("state_machine", "intent_machine", "threat_reader") groups=["hero"]]
 script = ExtResource("1_niayq")
 state_machine = NodePath("StateMachine")
 intent_machine = NodePath("IntentMachine")
+threat_reader = NodePath("ThreatReader")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=70809109]
+[node name="ThreatReader" type="Node" parent="." unique_id=455915010 node_paths=PackedStringArray("hero")]
+script = ExtResource("11_threat_reader")
+hero = NodePath("..")
 
-[node name="CollisionShapeD" type="CollisionShape2D" parent="Area2D" unique_id=308247056]
+[node name="WorldArea" type="Area2D" parent="." unique_id=70809109]
+
+[node name="CollisionShapeD" type="CollisionShape2D" parent="WorldArea" unique_id=308247056]
 shape = SubResource("RectangleShape2D_ssvtb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1825602646]
@@ -74,6 +81,7 @@ animation = NodePath("../../AnimatedSprite2D")
 
 [node name="RollState" type="Node" parent="StateMachine" unique_id=705821942 node_paths=PackedStringArray("animation")]
 script = ExtResource("6_roll")
+roll_speed = 300.0
 animation = NodePath("../../AnimatedSprite2D")
 
 [node name="Timer" type="Timer" parent="StateMachine/RollState" unique_id=593419895]
@@ -84,7 +92,8 @@ one_shot = true
 script = ExtResource("7_intent_machine")
 state_machine = NodePath("../StateMachine")
 intents = {
-1: NodePath("WanderIntent")
+1: NodePath("WanderIntent"),
+2: NodePath("DodgeIntent")
 }
 
 [node name="WanderIntent" type="Node" parent="IntentMachine" unique_id=327459083]
@@ -98,10 +107,14 @@ max_idle_duration = 3.0
 process_callback = 0
 one_shot = true
 
+[node name="DodgeIntent" type="Node" parent="IntentMachine" unique_id=1824620889 node_paths=PackedStringArray("hurtbox")]
+script = ExtResource("10_dodge")
+hurtbox = NodePath("../../WorldArea/CollisionShapeD")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1305811835]
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_s5msr")
-animation = &"MOVE"
+animation = &"IDLE"
 
-[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="WorldArea" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="WorldArea" to="." method="_on_area_2d_body_entered"]

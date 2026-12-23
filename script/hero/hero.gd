@@ -3,8 +3,10 @@ extends CharacterBody2D
 signal hit
 
 var PV = 10
+
 @export var state_machine: HeroStateMachine
 @export var intent_machine: HeroIntentMachine
+@export var threat_reader: ThreatReader
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING

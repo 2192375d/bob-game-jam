@@ -1,16 +1,32 @@
 extends Area2D
-var damages = 3
-var price = 2
 
-# Called when the node enters the scene tree for the first time.
+@export var damage_shape: CollisionShape2D
+@export var timer: Timer
+
+@export var damages: int = 3
+@export var price: int = 2
+@export var active_duration: float = 0.5
+var active: bool = false
+
 func _ready() -> void:
-	$damage.set_deferred("disabled" , true)
-	$Timer.start()
-
-
-
+	damage_shape.set_deferred("disabled", true)
+	timer.start()
 
 func _on_timer_timeout() -> void:
-	$damage.set_deferred("disabled" , false)
-	await get_tree().create_timer(0.5).timeout
-	queue_free()
+	if active:
+		queue_free()
+		return
+	active = true
+	damage_shape.set_deferred("disabled", false)
+	timer.start(active_duration)
+
+func get_threat_data() -> Dictionary:
+	var delay: float = 0.0 if active else timer.time_left
+	return {
+		"shape": damage_shape.shape,
+		"transform": damage_shape.global_transform,
+		"velocity": Vector2.ZERO,
+		"delay": delay,
+		"end": timer.time_left if active else delay + active_duration,
+		"damage": damages
+	}

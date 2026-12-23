@@ -2,25 +2,33 @@
 
 [ext_resource type="Script" uid="uid://d2u1ticb65j44" path="res://thunder.gd" id="1_oqol1"]
 
+[ext_resource type="Script" path="res://script/spells/attack_warning.gd" id="2_warning"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_ux1y0"]
 radius = 41.04875
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ssvtb"]
 radius = 43.046486
 
-[node name="thunder" type="Area2D" unique_id=1822476089 groups=["Attack"]]
+[node name="thunder" type="Area2D" unique_id=1822476089 node_paths=PackedStringArray("damage_shape", "timer") groups=["Attack"]]
 script = ExtResource("1_oqol1")
+damage_shape = NodePath("damage")
+timer = NodePath("Timer")
 
 [node name="damage" type="CollisionShape2D" parent="." unique_id=169661649]
 shape = SubResource("CircleShape2D_ux1y0")
+debug_color = Color(0.900637, 0.5560336, 0, 0.41960785)
 
 [node name="Timer" type="Timer" parent="." unique_id=1794144820]
 
-[node name="Area2D" type="Area2D" parent="." unique_id=801177119 groups=["warning"]]
+one_shot = true
+process_callback = 0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=801177119 node_paths=PackedStringArray("attack") groups=["warning"]]
+script = ExtResource("2_warning")
+attack = NodePath("..")
 
 [node name="warning" type="CollisionShape2D" parent="Area2D" unique_id=325141475]
 shape = SubResource("CircleShape2D_ssvtb")
 
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
