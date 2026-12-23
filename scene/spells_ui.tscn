@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ywbockxl5s16"]
 
-[ext_resource type="Script" uid="uid://bogyy32u80q7d" path="res://scene/spells_ui.gd" id="1_vj87m"]
+[ext_resource type="Script" uid="uid://bogyy32u80q7d" path="res://script/spells_ui.gd" id="1_vj87m"]
 [ext_resource type="FontFile" uid="uid://bj5cietbo8t6r" path="res://fonts/MedievalSharp-Regular.ttf" id="2_jl3hi"]
 
 [sub_resource type="Gradient" id="Gradient_7e37x"]
