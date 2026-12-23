@@ -2,6 +2,13 @@
 
 [ext_resource type="Script" uid="uid://d2u1ticb65j44" path="res://thunder.gd" id="1_oqol1"]
 
+[sub_resource type="Gradient" id="Gradient_oqol1"]
+offsets = PackedFloat32Array(0, 0.9836066)
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ssvtb"]
+gradient = SubResource("Gradient_oqol1")
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_ux1y0"]
 radius = 41.04875
 
@@ -10,6 +17,11 @@ radius = 43.046486
 
 [node name="thunder" type="Area2D" unique_id=1822476089 groups=["Attack"]]
 script = ExtResource("1_oqol1")
+
+[node name="texture" type="Sprite2D" parent="." unique_id=1985849197]
+position = Vector2(0.50000024, -1.0000005)
+scale = Vector2(0.33203125, 86)
+texture = SubResource("GradientTexture1D_ssvtb")
 
 [node name="damage" type="CollisionShape2D" parent="." unique_id=169661649]
 shape = SubResource("CircleShape2D_ux1y0")
