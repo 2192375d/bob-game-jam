@@ -39,6 +39,13 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_qpk70"]
+offsets = PackedFloat32Array(0, 0.90983605, 1)
+colors = PackedColorArray(1, 1, 1, 0.4862745, 1, 1, 1, 0.5058824, 1, 1, 1, 0.48235294)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qpk70"]
+gradient = SubResource("Gradient_qpk70")
+
 [node name="game" type="Node2D" unique_id=1612108846 node_paths=PackedStringArray("arena_boundary", "hero")]
 script = ExtResource("1_qpk70")
 thunder_scene = ExtResource("2_17rxn")
@@ -82,6 +89,11 @@ frame_progress = 0.2909382
 script = ExtResource("6_xlg7c")
 
 [node name="spells_ui" parent="." unique_id=1390267683 instance=ExtResource("7_qpk70")]
+
+[node name="spell" type="Sprite2D" parent="." unique_id=1814663811]
+position = Vector2(-84, -23.999996)
+scale = Vector2(0.21484375, 42.5)
+texture = SubResource("GradientTexture1D_qpk70")
 
 [connection signal="timeout" from="elexir_timer" to="." method="_on_elexir_timer_timeout"]
 [connection signal="hit" from="Hero" to="." method="_on_hero_hit"]

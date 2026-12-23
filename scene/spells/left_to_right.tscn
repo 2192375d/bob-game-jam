@@ -23,7 +23,7 @@ warning_timer = NodePath("warning_timer")
 despawn_timer = NodePath("despawn_timer")
 direction_ray = NodePath("RayCast2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=471184688]
+[node name="texture" type="Sprite2D" parent="." unique_id=471184688]
 position = Vector2(0.49999905, -4.7683716e-07)
 scale = Vector2(0.31640625, 32)
 texture = SubResource("GradientTexture1D_ssvtb")

@@ -4,7 +4,7 @@ extends Area2D
 @export var timer: Timer
 
 @export var damages: int = 3
-@export var price: int = 2
+@export var price: int = 3
 @export var active_duration: float = 0.5
 var active: bool = false
 

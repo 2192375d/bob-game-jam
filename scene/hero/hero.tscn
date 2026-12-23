@@ -6,11 +6,13 @@
 [ext_resource type="Script" uid="uid://di0x46pcaa12p" path="res://script/hero/states/move_state.gd" id="5_move"]
 [ext_resource type="Script" uid="uid://cilrhruu3a3ri" path="res://script/hero/states/roll_state.gd" id="6_roll"]
 [ext_resource type="Script" uid="uid://braojow13i8fl" path="res://script/hero/intents/intent_machine.gd" id="7_intent_machine"]
-[ext_resource type="Texture2D" uid="uid://d2wquhvdgfrxv" path="res://asset/hero/hero-idle.png" id="8_48ybq"]
+[ext_resource type="Texture2D" uid="uid://dx75r6iqkl7yh" path="res://asset/hero/hero_idle1.webp" id="8_hcjrt"]
 [ext_resource type="Script" uid="uid://ciu0muk5eyp88" path="res://script/hero/intents/wander_intent.gd" id="8_wander"]
 [ext_resource type="Texture2D" uid="uid://1fln82jk0iii" path="res://asset/hero/hero-walk.png" id="9_1my2w"]
 [ext_resource type="Script" uid="uid://c5woloeeaj3mb" path="res://script/hero/intents/dodge_intent.gd" id="10_dodge"]
 [ext_resource type="Script" uid="uid://csurlt6vo6ln3" path="res://script/hero/threat_reader.gd" id="11_threat_reader"]
+[ext_resource type="Texture2D" uid="uid://dkptfotc7j8ce" path="res://asset/hero/hero_idle2.webp" id="9_8dq2y"]
+[ext_resource type="Texture2D" uid="uid://ckn5qupeu5o3f" path="res://asset/hero/hero_idle3.webp" id="10_lfd75"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvtb"]
 size = Vector2(48, 70)
@@ -22,7 +24,19 @@ size = Vector2(46, 67)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_48ybq")
+"texture": ExtResource("8_hcjrt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_8dq2y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_lfd75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_8dq2y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hcjrt")
 }],
 "loop": 1,
 "name": &"IDLE",
@@ -112,9 +126,18 @@ script = ExtResource("10_dodge")
 hurtbox = NodePath("../../WorldArea/CollisionShapeD")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1305811835]
+texture_filter = 2
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_s5msr")
 animation = &"IDLE"
+frame_progress = 0.8921505
+
+[node name="hp_bar" type="ProgressBar" parent="." unique_id=1438098798]
+offset_left = -25.0
+offset_top = -43.0
+offset_right = 25.0
+offset_bottom = -36.0
+show_percentage = false
 
 [connection signal="area_entered" from="WorldArea" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="WorldArea" to="." method="_on_area_2d_body_entered"]

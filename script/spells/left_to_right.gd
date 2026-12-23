@@ -5,7 +5,7 @@ extends Area2D
 @export var despawn_timer: Timer
 @export var direction_ray: RayCast2D
 var speed = 500
-var damages = 6
+var damages: int = 5
 var price = 4
 var can_move = false
 # Called when the node enters the scene tree for the first time.

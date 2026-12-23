@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://bnwcd2uvyfb33"]
 
 [ext_resource type="Script" uid="uid://dlo1wtnyljm7q" path="res://script/menu.gd" id="1_e5g8k"]
-[ext_resource type="FontFile" uid="uid://bj5cietbo8t6r" path="res://fonts/MedievalSharp-Regular.ttf" id="2_8hxod"]
+[ext_resource type="FontFile" uid="uid://mabq0o06n8eq" path="res://fonts/CinzelDecorative-Bold.ttf" id="2_bo06a"]
+[ext_resource type="FontFile" uid="uid://i5p20frqicox" path="res://fonts/CinzelDecorative-Regular.ttf" id="3_bo06a"]
 
 [node name="menu" type="CanvasLayer" unique_id=1911992654]
 script = ExtResource("1_e5g8k")
 
 [node name="Label" type="Label" parent="." unique_id=549354354]
-offset_left = 223.0
-offset_top = 75.0
-offset_right = 1053.0
-offset_bottom = 204.0
-theme_override_fonts/font = ExtResource("2_8hxod")
+offset_left = 166.0
+offset_top = 52.0
+offset_right = 996.0
+offset_bottom = 181.0
+theme_override_fonts/font = ExtResource("2_bo06a")
 theme_override_font_sizes/font_size = 70
 text = "I DON'T HAVE A TITLE"
 
@@ -20,16 +21,16 @@ offset_left = 380.0
 offset_top = 314.0
 offset_right = 709.0
 offset_bottom = 425.0
-theme_override_fonts/font = ExtResource("2_8hxod")
+theme_override_fonts/font = ExtResource("2_bo06a")
 theme_override_font_sizes/font_size = 50
 text = "START"
 
 [node name="quit" type="Button" parent="." unique_id=1259036218]
 offset_left = -34.0
-offset_top = 511.0
+offset_top = 538.0
 offset_right = 173.0
-offset_bottom = 588.0
-theme_override_fonts/font = ExtResource("2_8hxod")
+offset_bottom = 615.0
+theme_override_fonts/font = ExtResource("3_bo06a")
 theme_override_font_sizes/font_size = 25
 text = "QUIT"
 flat = true
@@ -39,12 +40,12 @@ offset_left = 955.0
 offset_top = 539.0
 offset_right = 1162.0
 offset_bottom = 616.0
-theme_override_fonts/font = ExtResource("2_8hxod")
+theme_override_fonts/font = ExtResource("3_bo06a")
 theme_override_font_sizes/font_size = 25
 text = "CREDITS"
 flat = true
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="quit" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="credit" to="." method="_on_button_pressed"]
