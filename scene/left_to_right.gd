@@ -1,6 +1,6 @@
 extends Area2D
 var speed = 500
-var damages = 6
+var damages = 5
 var price = 4
 var can_move = false
 # Called when the node enters the scene tree for the first time.
