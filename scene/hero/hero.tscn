@@ -113,10 +113,11 @@ process_callback = 0
 one_shot = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1305811835]
+texture_filter = 2
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_s5msr")
-animation = &"MOVE"
-frame_progress = 0.04475882
+animation = &"IDLE"
+frame_progress = 0.8921505
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

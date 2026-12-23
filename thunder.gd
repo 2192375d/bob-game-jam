@@ -1,6 +1,6 @@
 extends Area2D
 var damages = 3
-var price = 2
+var price = 3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
