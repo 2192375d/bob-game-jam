@@ -7,6 +7,9 @@ var PV = 10
 @export var intent_machine: HeroIntentMachine
 
 func _ready() -> void:
+	$hp_bar.hide()
+	$hp_bar.value = PV
+	$hp_bar.max_value = PV
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	state_machine.start()
 	intent_machine.start()
@@ -25,8 +28,8 @@ func take_damage(damage):
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Attack"):
-		hit_animation()
 		take_damage(area.damages)
+		hit_animation()
 		if PV <= 0:
 			queue_free()
 
@@ -35,3 +38,7 @@ func hit_animation():
 	var tween = create_tween()
 	tween.tween_property($AnimatedSprite2D , "modulate" , Color.RED , 0.1)
 	tween.tween_property($AnimatedSprite2D , "modulate" , Color.WHITE , 0.2)
+	$hp_bar.value = PV
+	$hp_bar.show()
+	await get_tree().create_timer(1).timeout
+	$hp_bar.hide()

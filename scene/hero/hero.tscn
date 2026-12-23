@@ -119,5 +119,12 @@ sprite_frames = SubResource("SpriteFrames_s5msr")
 animation = &"IDLE"
 frame_progress = 0.8921505
 
+[node name="hp_bar" type="ProgressBar" parent="." unique_id=1438098798]
+offset_left = -25.0
+offset_top = -43.0
+offset_right = 25.0
+offset_bottom = -36.0
+show_percentage = false
+
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
