@@ -8,11 +8,16 @@
 [ext_resource type="Script" uid="uid://braojow13i8fl" path="res://script/hero/intents/intent_machine.gd" id="7_intent_machine"]
 [ext_resource type="Texture2D" uid="uid://dx75r6iqkl7yh" path="res://asset/hero/hero_idle1.webp" id="8_hcjrt"]
 [ext_resource type="Script" uid="uid://ciu0muk5eyp88" path="res://script/hero/intents/wander_intent.gd" id="8_wander"]
-[ext_resource type="Texture2D" uid="uid://1fln82jk0iii" path="res://asset/hero/hero-walk.png" id="9_1my2w"]
-[ext_resource type="Script" uid="uid://c5woloeeaj3mb" path="res://script/hero/intents/dodge_intent.gd" id="10_dodge"]
-[ext_resource type="Script" uid="uid://csurlt6vo6ln3" path="res://script/hero/threat_reader.gd" id="11_threat_reader"]
 [ext_resource type="Texture2D" uid="uid://dkptfotc7j8ce" path="res://asset/hero/hero_idle2.webp" id="9_8dq2y"]
+[ext_resource type="Script" uid="uid://c5woloeeaj3mb" path="res://script/hero/intents/dodge_intent.gd" id="10_dodge"]
 [ext_resource type="Texture2D" uid="uid://ckn5qupeu5o3f" path="res://asset/hero/hero_idle3.webp" id="10_lfd75"]
+[ext_resource type="Script" uid="uid://csurlt6vo6ln3" path="res://script/hero/threat_reader.gd" id="11_threat_reader"]
+[ext_resource type="Texture2D" uid="uid://urs7jbedpq2i" path="res://asset/hero/hero_walk1.webp" id="13_nidj2"]
+[ext_resource type="Texture2D" uid="uid://jjmo2uqte36m" path="res://asset/hero/hero_walk2.webp" id="14_m86vm"]
+[ext_resource type="Texture2D" uid="uid://cg6f3dui5fc14" path="res://asset/hero/hero_walk3.webp" id="15_h8pmu"]
+[ext_resource type="Texture2D" uid="uid://cn45850hrqlhi" path="res://asset/hero/hero_walk4.webp" id="16_cgkgo"]
+[ext_resource type="Texture2D" uid="uid://cmb1rq1bqrrm5" path="res://asset/hero/hero_walk5.webp" id="17_muqsc"]
+[ext_resource type="Texture2D" uid="uid://dqite5bfnlgnj" path="res://asset/hero/hero_walk6.webp" id="18_nq5if"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvtb"]
 size = Vector2(48, 70)
@@ -44,7 +49,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("9_1my2w")
+"texture": ExtResource("13_nidj2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_m86vm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_h8pmu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_cgkgo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_muqsc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_nq5if")
 }],
 "loop": 1,
 "name": &"MOVE",
@@ -129,8 +149,8 @@ hurtbox = NodePath("../../WorldArea/CollisionShapeD")
 texture_filter = 2
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_s5msr")
-animation = &"IDLE"
-frame_progress = 0.8921505
+animation = &"MOVE"
+frame_progress = 0.5842985
 
 [node name="hp_bar" type="ProgressBar" parent="." unique_id=1438098798]
 offset_left = -25.0

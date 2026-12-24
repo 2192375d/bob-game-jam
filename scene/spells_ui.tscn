@@ -67,6 +67,7 @@ expand_mode = 1
 position = Vector2(116, 0)
 
 [node name="TextureRect" type="TextureRect" parent="BoxContainer/second" unique_id=1451106350]
+offset_top = -1.0
 offset_right = 64.0
 offset_bottom = 67.0
 texture = SubResource("GradientTexture1D_ux1y0")
@@ -102,19 +103,58 @@ offset_bottom = 39.0
 texture = SubResource("GradientTexture1D_n2121")
 expand_mode = 1
 
+[node name="third" type="Node2D" parent="BoxContainer" unique_id=2049547194]
+position = Vector2(236, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BoxContainer/third" unique_id=961021204]
+offset_right = 64.0
+offset_bottom = 67.0
+texture = SubResource("GradientTexture1D_ux1y0")
+
+[node name="Label" type="Label" parent="BoxContainer/third" unique_id=1941476829]
+texture_filter = 1
+offset_left = 23.0
+offset_top = 39.0
+offset_right = 63.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_7yvtu")
+theme_override_font_sizes/font_size = 20
+text = "3
+"
+
+[node name="Label2" type="Label" parent="BoxContainer/third" unique_id=2015575367]
+texture_filter = 1
+offset_left = 56.0
+offset_right = 96.0
+offset_bottom = 59.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_7yvtu")
+theme_override_font_sizes/font_size = 10
+text = "3
+"
+
+[node name="TextureRect2" type="TextureRect" parent="BoxContainer/third" unique_id=383454202]
+offset_left = 15.0
+offset_top = 8.0
+offset_right = 44.0
+offset_bottom = 39.0
+texture = SubResource("GradientTexture1D_n2121")
+expand_mode = 1
+
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1469969058]
 offset_left = 4.0
 offset_top = 122.0
-offset_right = 189.98848
+offset_right = 310.88184
 offset_bottom = 137.0
 rotation = 6.2831855
 show_percentage = false
 
 [node name="Label" type="Label" parent="." unique_id=1734998787]
-offset_left = 198.0
+offset_left = 319.0
 offset_top = 116.0
-offset_right = 238.0
-offset_bottom = 143.08333
+offset_right = 359.0
+offset_bottom = 144.0
 theme_override_fonts/font = ExtResource("3_7yvtu")
 theme_override_font_sizes/font_size = 20
 text = "10"

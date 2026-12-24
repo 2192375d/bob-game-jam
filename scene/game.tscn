@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bd3euf8mqaf6w" path="res://asset/god/god_idle1.png" id="3_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://cmclkvul32ovn" path="res://scene/spells/left_to_right.tscn" id="3_yq8tf"]
 [ext_resource type="Texture2D" uid="uid://ddyxslb6cdi83" path="res://asset/god/god_idle2.png" id="4_xlg7c"]
+[ext_resource type="PackedScene" uid="uid://drsvjnr28cp4v" path="res://scene/ghost.tscn" id="4_yq8tf"]
 [ext_resource type="Texture2D" uid="uid://6n5w4jxdcnwr" path="res://asset/god/god_idle3.png" id="5_qpk70"]
 [ext_resource type="Script" uid="uid://d2ufvsmueda33" path="res://script/god.gd" id="6_xlg7c"]
 [ext_resource type="PackedScene" uid="uid://ywbockxl5s16" path="res://scene/spells_ui.tscn" id="7_qpk70"]
@@ -50,6 +51,7 @@ gradient = SubResource("Gradient_qpk70")
 script = ExtResource("1_qpk70")
 thunder_scene = ExtResource("2_17rxn")
 saw_scene = ExtResource("3_yq8tf")
+ghost_scene = ExtResource("4_yq8tf")
 arena_boundary = NodePath("WorldArea/CollisionShape2D")
 hero = NodePath("Hero")
 

@@ -4,9 +4,10 @@ var grid_size = Vector2(64 , 64)
 var arena_size = Vector2(749, 311)
 @export var thunder_scene: PackedScene
 @export var saw_scene: PackedScene
+@export var ghost_scene: PackedScene
 @export var arena_boundary: CollisionShape2D
 @export var hero: Hero
-@onready var traps = [thunder_scene , saw_scene]
+@onready var traps = [thunder_scene , saw_scene , ghost_scene]
 @onready var selected_traps = traps[0]
 var selected_price: int = 0
 func _ready() -> void:
@@ -38,6 +39,12 @@ func _input(event: InputEvent) -> void:
 		for spells in $spells_ui/BoxContainer.get_children():
 			$spells_ui.reverse_animation(spells)
 		$spells_ui.animation($spells_ui/BoxContainer/second)
+	elif event.is_action_pressed("third_slot") and selected_traps != traps[2]:
+		selected_traps = traps[2]
+		update_preview()
+		for spells in $spells_ui/BoxContainer.get_children():
+			$spells_ui.reverse_animation(spells)
+		$spells_ui.animation($spells_ui/BoxContainer/third)
 	if event is InputEventMouseButton:
 		var verifie = selected_traps.instantiate()
 		if event.pressed and event.button_index ==  MOUSE_BUTTON_LEFT and buy(verifie.price):
