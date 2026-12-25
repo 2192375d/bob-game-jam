@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://da3lx2ui5ghyj"]
+
+[ext_resource type="Script" uid="uid://bvngyt0iebba6" path="res://game_over.gd" id="1_mxr41"]
+[ext_resource type="FontFile" uid="uid://mabq0o06n8eq" path="res://fonts/CinzelDecorative-Bold.ttf" id="2_bc2bx"]
+
+[node name="game_over" type="CanvasLayer" unique_id=1952855841]
+script = ExtResource("1_mxr41")
+
+[node name="Label" type="Label" parent="." unique_id=1440791877]
+offset_left = 279.0
+offset_top = 63.0
+offset_right = 862.0
+offset_bottom = 185.0
+theme_override_fonts/font = ExtResource("2_bc2bx")
+theme_override_font_sizes/font_size = 90
+text = "GAME OVER"
+
+[node name="start" type="Button" parent="." unique_id=1964241769]
+offset_left = 440.0
+offset_top = 299.0
+offset_right = 712.0
+offset_bottom = 395.0
+theme_override_fonts/font = ExtResource("2_bc2bx")
+theme_override_font_sizes/font_size = 60
+text = "START"
+flat = true
+
+[node name="menu" type="Button" parent="." unique_id=997852394]
+offset_left = 439.0
+offset_top = 459.0
+offset_right = 711.0
+offset_bottom = 555.0
+theme_override_fonts/font = ExtResource("2_bc2bx")
+theme_override_font_sizes/font_size = 60
+text = "MENU"
+flat = true
+
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="menu" to="." method="_on_menu_pressed"]

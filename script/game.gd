@@ -10,7 +10,21 @@ var arena_size = Vector2(749, 311)
 @onready var traps = [thunder_scene , saw_scene , ghost_scene]
 @onready var selected_traps = traps[0]
 var selected_price: int = 0
+var score = 1
+
+func on_hero_dead():
+	hero = $hero_spawner.spawn()
+	hero.threat_reader.arena_boundary = arena_boundary
+	hero.dead.connect(on_hero_dead)
+	score += 1
+	$score.text = "HERO N°"  + str(score)
+
 func _ready() -> void:
+	$score.text = "HERO N°"  + str(score)
+	hero = $hero_spawner.spawn()
+	$end_timer.start()
+	$Label.text = str(int($end_timer.time_left))
+	hero.dead.connect(on_hero_dead)
 	hero.threat_reader.arena_boundary = arena_boundary
 	update_preview()
 	$spells_ui.animation($spells_ui/BoxContainer/first)
@@ -18,6 +32,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	$Label.text = str(int($end_timer.time_left))
 	$spell.global_position = get_global_mouse_position()
 	if can_buy(selected_price):
 		$spell.modulate = Color(0, 1, 0, 1)
@@ -92,3 +107,7 @@ func update_preview():
 	selected_price = trap.price
 
 	trap.free()
+
+
+func _on_end_timer_timeout() -> void:
+	get_tree().change_scene_to_file("res://scene/game_over.tscn")

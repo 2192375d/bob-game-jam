@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://skcyen8e1qhm" path="res://script/game.gd" id="1_qpk70"]
 [ext_resource type="PackedScene" uid="uid://xo0jsmkuwu7t" path="res://scene/spells/thunder.tscn" id="2_17rxn"]
-[ext_resource type="PackedScene" uid="uid://ndlo5k1bix5u" path="res://scene/hero/hero.tscn" id="2_dbls1"]
 [ext_resource type="Texture2D" uid="uid://bd3euf8mqaf6w" path="res://asset/god/god_idle1.png" id="3_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://cmclkvul32ovn" path="res://scene/spells/left_to_right.tscn" id="3_yq8tf"]
 [ext_resource type="Texture2D" uid="uid://ddyxslb6cdi83" path="res://asset/god/god_idle2.png" id="4_xlg7c"]
@@ -10,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://6n5w4jxdcnwr" path="res://asset/god/god_idle3.png" id="5_qpk70"]
 [ext_resource type="Script" uid="uid://d2ufvsmueda33" path="res://script/god.gd" id="6_xlg7c"]
 [ext_resource type="PackedScene" uid="uid://ywbockxl5s16" path="res://scene/spells_ui.tscn" id="7_qpk70"]
+[ext_resource type="PackedScene" uid="uid://b50sun5bssuy0" path="res://scene/hero_spawner.tscn" id="11_sng2h"]
+[ext_resource type="FontFile" uid="uid://i5p20frqicox" path="res://fonts/CinzelDecorative-Regular.ttf" id="11_ym5sv"]
 
 [sub_resource type="Gradient" id="Gradient_n4st5"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -47,13 +48,12 @@ colors = PackedColorArray(1, 1, 1, 0.4862745, 1, 1, 1, 0.5058824, 1, 1, 1, 0.482
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_qpk70"]
 gradient = SubResource("Gradient_qpk70")
 
-[node name="game" type="Node2D" unique_id=1612108846 node_paths=PackedStringArray("arena_boundary", "hero")]
+[node name="game" type="Node2D" unique_id=1612108846 node_paths=PackedStringArray("arena_boundary")]
 script = ExtResource("1_qpk70")
 thunder_scene = ExtResource("2_17rxn")
 saw_scene = ExtResource("3_yq8tf")
 ghost_scene = ExtResource("4_yq8tf")
 arena_boundary = NodePath("WorldArea/CollisionShape2D")
-hero = NodePath("Hero")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=177255815]
 position = Vector2(576, 324)
@@ -77,9 +77,6 @@ shape = SubResource("RectangleShape2D_arena")
 wait_time = 2.0
 autostart = true
 
-[node name="Hero" parent="." unique_id=1687069362 instance=ExtResource("2_dbls1")]
-position = Vector2(532.50006, 426.6)
-
 [node name="God" type="AnimatedSprite2D" parent="." unique_id=1083235653]
 texture_filter = 2
 position = Vector2(530.50006, 132.6)
@@ -97,5 +94,28 @@ position = Vector2(-84, -23.999996)
 scale = Vector2(0.21484375, 42.5)
 texture = SubResource("GradientTexture1D_qpk70")
 
+[node name="end_timer" type="Timer" parent="." unique_id=618474501]
+wait_time = 60.0
+
+[node name="Label" type="Label" parent="." unique_id=223471822]
+offset_left = 988.0
+offset_top = 10.0
+offset_right = 1153.0
+offset_bottom = 78.0
+theme_override_fonts/font = ExtResource("11_ym5sv")
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="hero_spawner" parent="." unique_id=1797300165 instance=ExtResource("11_sng2h")]
+position = Vector2(-33, 115)
+
+[node name="score" type="Label" parent="." unique_id=182965810]
+offset_left = 931.0
+offset_top = 545.0
+offset_right = 1058.0
+offset_bottom = 603.0
+theme_override_fonts/font = ExtResource("11_ym5sv")
+text = "HERO N°"
+
 [connection signal="timeout" from="elexir_timer" to="." method="_on_elexir_timer_timeout"]
-[connection signal="hit" from="Hero" to="." method="_on_hero_hit"]
+[connection signal="timeout" from="end_timer" to="." method="_on_end_timer_timeout"]

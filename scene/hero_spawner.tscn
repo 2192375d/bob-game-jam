@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b50sun5bssuy0"]
+
+[ext_resource type="Script" uid="uid://cqq65bjnkemvr" path="res://hero_spawner.gd" id="1_i7265"]
+
+[node name="hero_spawner" type="Node2D" unique_id=1797300165]
+script = ExtResource("1_i7265")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1324805435]
+position = Vector2(573, 308)

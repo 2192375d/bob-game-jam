@@ -1,6 +1,7 @@
 class_name Hero
 extends CharacterBody2D
 signal hit
+signal dead
 
 var PV = 10
 
@@ -33,6 +34,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		take_damage(area.damages)
 		hit_animation()
 		if PV <= 0:
+			emit_signal("dead")
 			queue_free()
 
 func hit_animation():

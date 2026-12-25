@@ -29,7 +29,6 @@ func has_nearby_threat(position: Vector2, distance: float) -> bool:
 		var bounds: Rect2 = threat.transform * threat.shape.get_rect()
 		var reach: float = distance + bounds.size.length() * 0.5
 		if position.distance_squared_to(nearest) <= reach * reach:
-			print("1")
 			return true
 	return false
 
