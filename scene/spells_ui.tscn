@@ -3,19 +3,19 @@
 [ext_resource type="Script" uid="uid://bogyy32u80q7d" path="res://script/spells_ui.gd" id="1_vj87m"]
 [ext_resource type="FontFile" uid="uid://i5p20frqicox" path="res://fonts/CinzelDecorative-Regular.ttf" id="2_7yvtu"]
 [ext_resource type="FontFile" uid="uid://mabq0o06n8eq" path="res://fonts/CinzelDecorative-Bold.ttf" id="3_7yvtu"]
+[ext_resource type="Texture2D" uid="uid://bje18u36fhbb5" path="res://ui/electric.png" id="3_f8vyf"]
+[ext_resource type="Texture2D" uid="uid://d2c6e3irmrnuy" path="res://ui/spear-hook.png" id="4_routx"]
+[ext_resource type="Texture2D" uid="uid://2iprncl3dogr" path="res://ui/spectre.png" id="5_k2jy3"]
 
 [sub_resource type="Gradient" id="Gradient_7e37x"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 2
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ux1y0"]
 gradient = SubResource("Gradient_7e37x")
 width = 64
-
-[sub_resource type="Gradient" id="Gradient_vj87m"]
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_n2121"]
-gradient = SubResource("Gradient_vj87m")
 
 [node name="spells_ui" type="CanvasLayer" unique_id=1390267683]
 script = ExtResource("1_vj87m")
@@ -56,11 +56,12 @@ text = "1
 "
 
 [node name="TextureRect2" type="TextureRect" parent="BoxContainer/first" unique_id=1471256601]
-offset_left = 15.0
-offset_top = 8.0
-offset_right = 44.0
-offset_bottom = 39.0
-texture = SubResource("GradientTexture1D_n2121")
+texture_filter = 1
+offset_left = 8.0
+offset_top = 1.0
+offset_right = 49.0
+offset_bottom = 40.0
+texture = ExtResource("3_f8vyf")
 expand_mode = 1
 
 [node name="second" type="Node2D" parent="BoxContainer" unique_id=448289141]
@@ -100,7 +101,7 @@ offset_left = 15.0
 offset_top = 8.0
 offset_right = 44.0
 offset_bottom = 39.0
-texture = SubResource("GradientTexture1D_n2121")
+texture = ExtResource("4_routx")
 expand_mode = 1
 
 [node name="third" type="Node2D" parent="BoxContainer" unique_id=2049547194]
@@ -139,7 +140,7 @@ offset_left = 15.0
 offset_top = 8.0
 offset_right = 44.0
 offset_bottom = 39.0
-texture = SubResource("GradientTexture1D_n2121")
+texture = ExtResource("5_k2jy3")
 expand_mode = 1
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1469969058]

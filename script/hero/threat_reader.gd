@@ -10,14 +10,17 @@ func get_threats() -> Array[Dictionary]:
 	var threats: Array[Dictionary] = []
 	for warning: Node in get_tree().get_nodes_in_group("warning"):
 		if warning is not Area2D or warning.is_queued_for_deletion():
+			print("1")
 			continue
 		if not "attack" in warning:
+			print("2")
 			continue
 		var attack: Node = warning.attack
 		if not is_instance_valid(attack) or attack.is_queued_for_deletion() or not attack.has_method("get_threat_data"):
 			continue
 		var data: Dictionary = attack.get_threat_data()
 		if data.end > 0.0:
+			print("4")
 			threats.append(data)
 	return threats
 
