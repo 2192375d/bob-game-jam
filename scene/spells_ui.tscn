@@ -74,10 +74,10 @@ texture = SubResource("GradientTexture1D_ux1y0")
 
 [node name="Label" type="Label" parent="BoxContainer/second" unique_id=396447664]
 texture_filter = 1
-offset_left = 23.0
-offset_top = 39.0
-offset_right = 63.0
-offset_bottom = 98.0
+offset_left = 22.0
+offset_top = 40.0
+offset_right = 62.0
+offset_bottom = 99.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_7yvtu")
 theme_override_font_sizes/font_size = 20

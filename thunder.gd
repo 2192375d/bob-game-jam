@@ -18,6 +18,7 @@ func _on_timer_timeout() -> void:
 		return
 	active = true
 	damage_shape.set_deferred("disabled", false)
+	$animation.play("default")
 	timer.start(active_duration)
 
 func get_threat_data() -> Dictionary:

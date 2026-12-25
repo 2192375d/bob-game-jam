@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://xo0jsmkuwu7t"]
 
 [ext_resource type="Script" uid="uid://d2u1ticb65j44" path="res://thunder.gd" id="1_oqol1"]
+[ext_resource type="Script" uid="uid://bl6dr4ftlpaaf" path="res://script/spells/attack_warning.gd" id="2_warning"]
+[ext_resource type="Texture2D" uid="uid://4sdy271fwv6c" path="res://asset/spells/thunder/god_attack_lightning8.webp" id="3_ryyee"]
+[ext_resource type="Texture2D" uid="uid://bysu1a6f3oyj8" path="res://asset/spells/thunder/god_attack_lightning2.webp" id="4_8ptig"]
+[ext_resource type="Texture2D" uid="uid://ccmtr24cmyaun" path="res://asset/spells/thunder/god_attack_lightning3.webp" id="5_6cwt3"]
+[ext_resource type="Texture2D" uid="uid://hk4f7mabicq1" path="res://asset/spells/thunder/god_attack_lightning4.webp" id="6_c54f5"]
+[ext_resource type="Texture2D" uid="uid://beh2q3icepijw" path="res://asset/spells/thunder/god_attack_lightning5.webp" id="7_8jo3l"]
+[ext_resource type="Texture2D" uid="uid://bbkx57dexagvb" path="res://asset/spells/thunder/god_attack_lightning6.webp" id="8_b3q13"]
+[ext_resource type="Texture2D" uid="uid://d1nfwtdv43fdb" path="res://asset/spells/thunder/god_attack_lightning7.webp" id="9_6kxsq"]
 
-[ext_resource type="Script" path="res://script/spells/attack_warning.gd" id="2_warning"]
 [sub_resource type="Gradient" id="Gradient_oqol1"]
-offsets = PackedFloat32Array(0, 0.9836066)
-colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+colors = PackedColorArray(1, 0, 0, 0.44313726, 1, 0, 0, 0.48235294)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ssvtb"]
 gradient = SubResource("Gradient_oqol1")
@@ -15,6 +21,35 @@ radius = 41.04875
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ssvtb"]
 radius = 43.046486
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ssvtb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ryyee")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8ptig")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6cwt3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_c54f5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8jo3l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_b3q13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_6kxsq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="thunder" type="Area2D" unique_id=1822476089 node_paths=PackedStringArray("damage_shape", "timer") groups=["Attack"]]
 script = ExtResource("1_oqol1")
@@ -31,9 +66,8 @@ shape = SubResource("CircleShape2D_ux1y0")
 debug_color = Color(0.900637, 0.5560336, 0, 0.41960785)
 
 [node name="Timer" type="Timer" parent="." unique_id=1794144820]
-
-one_shot = true
 process_callback = 0
+one_shot = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=801177119 node_paths=PackedStringArray("attack") groups=["warning"]]
 script = ExtResource("2_warning")
@@ -41,5 +75,9 @@ attack = NodePath("..")
 
 [node name="warning" type="CollisionShape2D" parent="Area2D" unique_id=325141475]
 shape = SubResource("CircleShape2D_ssvtb")
+
+[node name="animation" type="AnimatedSprite2D" parent="." unique_id=1237738259]
+position = Vector2(0, -152)
+sprite_frames = SubResource("SpriteFrames_ssvtb")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
