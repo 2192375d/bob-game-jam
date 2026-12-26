@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dvuc1l572n3ex" path="res://asset/background.webp" id="2_15se8"]
 [ext_resource type="FontFile" uid="uid://mabq0o06n8eq" path="res://fonts/CinzelDecorative-Bold.ttf" id="2_bo06a"]
 [ext_resource type="FontFile" uid="uid://i5p20frqicox" path="res://fonts/CinzelDecorative-Regular.ttf" id="3_bo06a"]
+[ext_resource type="AudioStream" uid="uid://b7y27cc0mm5m5" path="res://sound/2026-12-20 17-57-10 (audio-extractor.net).ogg" id="5_xs5te"]
 
 [node name="menu" type="CanvasLayer" unique_id=1911992654]
 script = ExtResource("1_e5g8k")
@@ -30,6 +31,7 @@ offset_bottom = 425.0
 theme_override_fonts/font = ExtResource("2_bo06a")
 theme_override_font_sizes/font_size = 50
 text = "START"
+flat = true
 
 [node name="quit" type="Button" parent="." unique_id=1259036218]
 offset_left = -34.0
@@ -41,17 +43,21 @@ theme_override_font_sizes/font_size = 25
 text = "QUIT"
 flat = true
 
-[node name="credit" type="Button" parent="." unique_id=100247877]
-offset_left = 955.0
-offset_top = 539.0
-offset_right = 1162.0
-offset_bottom = 616.0
+[node name="credits" type="Button" parent="." unique_id=1681157304]
+offset_left = 1009.0
+offset_top = 558.0
+offset_right = 1117.0
+offset_bottom = 601.0
 theme_override_fonts/font = ExtResource("3_bo06a")
 theme_override_font_sizes/font_size = 25
 text = "CREDITS"
 flat = true
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1032671036]
+stream = ExtResource("5_xs5te")
+autoplay = true
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="quit" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="credit" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="credits" to="." method="_on_credits_pressed"]

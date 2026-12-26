@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bg8ubfu47eivf"]
+
+[ext_resource type="Script" uid="uid://m650h06acxu7" path="res://credits.gd" id="1_hgo0l"]
+[ext_resource type="FontFile" uid="uid://mabq0o06n8eq" path="res://fonts/CinzelDecorative-Bold.ttf" id="2_s4ovi"]
+
+[sub_resource type="Gradient" id="Gradient_55r6w"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ssvtb"]
+gradient = SubResource("Gradient_55r6w")
+
+[node name="credits" type="CanvasLayer" unique_id=523979968]
+script = ExtResource("1_hgo0l")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1050974642]
+offset_right = 1159.0
+offset_bottom = 655.0
+texture = SubResource("GradientTexture1D_ssvtb")
+
+[node name="devs" type="Label" parent="." unique_id=251470201]
+offset_left = 164.0
+offset_top = 173.0
+offset_right = 1323.0
+offset_bottom = 286.0
+theme_override_fonts/font = ExtResource("2_s4ovi")
+theme_override_font_sizes/font_size = 40
+text = "Thanks for : Lenoob974 and Lumiere 
+for the code !"
+
+[node name="art" type="Label" parent="." unique_id=48917536]
+offset_left = 166.0
+offset_top = 324.0
+offset_right = 1350.0
+offset_bottom = 429.0
+theme_override_fonts/font = ExtResource("2_s4ovi")
+theme_override_font_sizes/font_size = 40
+text = "Thanks to : GrilledFishCakes
+ and  Art_Ray for the assets !"
+
+[node name="art2" type="Label" parent="." unique_id=260892455]
+offset_left = 165.0
+offset_top = 466.0
+offset_right = 1349.0
+offset_bottom = 571.0
+theme_override_fonts/font = ExtResource("2_s4ovi")
+theme_override_font_sizes/font_size = 40
+text = "Thanks to : Lumiere and Lofi webs 
+for the sound design !"
+
+[node name="Button" type="Button" parent="." unique_id=1208521851]
+offset_right = 193.0
+offset_bottom = 93.0
+theme_override_fonts/font = ExtResource("2_s4ovi")
+theme_override_font_sizes/font_size = 40
+text = "RETURN"
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

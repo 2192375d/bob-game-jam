@@ -1,14 +1,9 @@
 [gd_scene format=3 uid="uid://cmclkvul32ovn"]
 
 [ext_resource type="Script" uid="uid://bqsfdf83v1ly" path="res://script/spells/left_to_right.gd" id="1_q632h"]
+[ext_resource type="Texture2D" uid="uid://bsgjxegbtkkq2" path="res://asset/spells/spear/spear.png" id="2_8s035"]
 [ext_resource type="Script" uid="uid://bl6dr4ftlpaaf" path="res://script/spells/attack_warning.gd" id="2_warning"]
 [ext_resource type="AudioStream" uid="uid://bn31edm8fnwbv" path="res://sound/yodguard-spear_thrust-3-382407.mp3" id="3_kajqt"]
-
-[sub_resource type="Gradient" id="Gradient_m3gpv"]
-colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ssvtb"]
-gradient = SubResource("Gradient_m3gpv")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvtb"]
 size = Vector2(81, 32)
@@ -24,9 +19,11 @@ despawn_timer = NodePath("despawn_timer")
 direction_ray = NodePath("RayCast2D")
 
 [node name="texture" type="Sprite2D" parent="." unique_id=471184688]
-position = Vector2(0.49999905, -4.7683716e-07)
-scale = Vector2(0.31640625, 32)
-texture = SubResource("GradientTexture1D_ssvtb")
+texture_filter = 1
+position = Vector2(-37.284122, 1.9999964)
+rotation = 1.5707964
+scale = Vector2(2.0924075, 0.5884956)
+texture = ExtResource("2_8s035")
 
 [node name="damage" type="CollisionShape2D" parent="." unique_id=1718444680]
 position = Vector2(0.5, 0)

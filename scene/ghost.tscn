@@ -1,13 +1,9 @@
 [gd_scene format=3 uid="uid://drsvjnr28cp4v"]
 
 [ext_resource type="Script" uid="uid://bjdijyksdt5k6" path="res://ghost.gd" id="1_2qtq6"]
+[ext_resource type="Texture2D" uid="uid://vowm76ql1pe0" path="res://asset/spells/gamejam_ghost.webp" id="2_mk0pj"]
 [ext_resource type="Script" uid="uid://bxcqbii6n84g3" path="res://scene/damage.gd" id="2_wc8ux"]
 [ext_resource type="Script" uid="uid://bl6dr4ftlpaaf" path="res://script/spells/attack_warning.gd" id="3_1f2eo"]
-
-[sub_resource type="Gradient" id="Gradient_wc8ux"]
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ssvtb"]
-gradient = SubResource("Gradient_wc8ux")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvtb"]
 size = Vector2(36, 36)
@@ -25,9 +21,8 @@ timer = NodePath("warning_timer")
 detection_shape = NodePath("detection/CollisionShape2D")
 
 [node name="texture" type="Sprite2D" parent="." unique_id=145636483]
-position = Vector2(-1, 0)
-scale = Vector2(0.14062501, 36.750004)
-texture = SubResource("GradientTexture1D_ssvtb")
+scale = Vector2(0.13313806, 0.1388896)
+texture = ExtResource("2_mk0pj")
 
 [node name="damage" type="Area2D" parent="." unique_id=2048982865 groups=["Attack"]]
 script = ExtResource("2_wc8ux")
@@ -51,6 +46,7 @@ script = ExtResource("3_1f2eo")
 attack = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="warning" unique_id=783630237]
+position = Vector2(0, 13)
 shape = SubResource("CircleShape2D_ux1y0")
 
 [connection signal="body_entered" from="damage" to="." method="_on_damage_body_entered"]

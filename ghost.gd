@@ -7,7 +7,7 @@ var damages = 3
 const SPEED = 70.0
 var cible: Hero
 var can_hunt = false
-var price = 3
+var price = 5
 var active: bool = false
 var active_duration: float = 10
 func _ready() -> void:

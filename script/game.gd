@@ -105,10 +105,14 @@ func update_preview():
 	print(sprite.texture)
 
 	$spell.texture = sprite.texture
+	$spell.scale = sprite.scale
+	$spell.rotation = sprite.rotation
 	selected_price = trap.price
 
 	trap.free()
 
 
 func _on_end_timer_timeout() -> void:
+	$game_over.play()
+	await get_tree().create_timer(0.5).timeout
 	get_tree().change_scene_to_file("res://scene/game_over.tscn")
