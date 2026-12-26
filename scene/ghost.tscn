@@ -18,10 +18,11 @@ radius = 528.3682
 [sub_resource type="CircleShape2D" id="CircleShape2D_ux1y0"]
 radius = 153.20901
 
-[node name="ghost" type="CharacterBody2D" unique_id=764334689 node_paths=PackedStringArray("damage_shape", "timer") groups=["Attack"]]
+[node name="ghost" type="CharacterBody2D" unique_id=764334689 node_paths=PackedStringArray("damage_shape", "timer", "detection_shape") groups=["Attack"]]
 script = ExtResource("1_2qtq6")
 damage_shape = NodePath("damage/CollisionShape2D")
 timer = NodePath("warning_timer")
+detection_shape = NodePath("detection/CollisionShape2D")
 
 [node name="texture" type="Sprite2D" parent="." unique_id=145636483]
 position = Vector2(-1, 0)

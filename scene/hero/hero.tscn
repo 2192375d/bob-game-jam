@@ -131,8 +131,10 @@ intents = {
 2: NodePath("DodgeIntent")
 }
 
-[node name="WanderIntent" type="Node" parent="IntentMachine" unique_id=327459083]
+[node name="WanderIntent" type="Node" parent="IntentMachine" unique_id=327459083 node_paths=PackedStringArray("idle_timer", "hurtbox")]
 script = ExtResource("8_wander")
+idle_timer = NodePath("IdleTimer")
+hurtbox = NodePath("../../WorldArea/CollisionShapeD")
 min_direction_duration = 1.3
 max_direction_duration = 1.6
 min_idle_duration = 1.0
@@ -142,9 +144,14 @@ max_idle_duration = 3.0
 process_callback = 0
 one_shot = true
 
-[node name="DodgeIntent" type="Node" parent="IntentMachine" unique_id=1824620889 node_paths=PackedStringArray("hurtbox")]
+[node name="DodgeIntent" type="Node" parent="IntentMachine" unique_id=1824620889 node_paths=PackedStringArray("hurtbox", "exit_timer")]
 script = ExtResource("10_dodge")
+exit_timer = NodePath("ExitTimer")
 hurtbox = NodePath("../../WorldArea/CollisionShapeD")
+
+[node name="ExitTimer" type="Timer" parent="IntentMachine/DodgeIntent"]
+process_callback = 0
+one_shot = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1305811835]
 texture_filter = 2

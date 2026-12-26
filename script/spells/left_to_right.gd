@@ -32,6 +32,7 @@ func _on_despawn_timer_timeout() -> void:
 func get_threat_data() -> Dictionary:
 	var delay: float = 0.0 if can_move else warning_timer.time_left
 	return {
+		"movement": ThreatReader.Movement.STRAIGHT,
 		"shape": damage_shape.shape,
 		"transform": damage_shape.global_transform,
 		"velocity": direction_ray.target_position.normalized() * speed,

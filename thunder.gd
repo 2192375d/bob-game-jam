@@ -25,6 +25,7 @@ func _on_timer_timeout() -> void:
 func get_threat_data() -> Dictionary:
 	var delay: float = 0.0 if active else timer.time_left
 	return {
+		"movement": ThreatReader.Movement.STATIONARY,
 		"shape": damage_shape.shape,
 		"transform": damage_shape.global_transform,
 		"velocity": Vector2.ZERO,

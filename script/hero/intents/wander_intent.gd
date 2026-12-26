@@ -13,7 +13,8 @@ var direction: HeroStateMachine.MoveDirection = HeroStateMachine.MoveDirection.N
 var destination: Vector2 = Vector2.ZERO
 var has_destination: bool = false
 
-@onready var idle_timer: Timer = $IdleTimer
+@export var idle_timer: Timer
+@export var hurtbox: CollisionShape2D
 
 func start() -> void:
 	center = state_machine.hero.global_position
@@ -88,6 +89,8 @@ func physics_process(delta: float) -> void:
 func can_move(position: Vector2, candidate: HeroStateMachine.MoveDirection, step: float) -> bool:
 	var distance_squared: float = position.distance_squared_to(center)
 	var next_position: Vector2 = position + state_machine.get_direction_vector(candidate) * step
+	if not state_machine.hero.threat_reader.contains_shape(hurtbox, next_position):
+		return false
 	var next_distance_squared: float = next_position.distance_squared_to(center)
 	return next_distance_squared <= radius * radius or (distance_squared > radius * radius and next_distance_squared < distance_squared)
 
