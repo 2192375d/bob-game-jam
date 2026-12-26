@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://f1ptfaafp7rh"]
 
 [ext_resource type="Script" uid="uid://cxntp7rm6vp1l" path="res://script/global.gd" id="1_t7wwv"]
+[ext_resource type="AudioStream" uid="uid://ub3edqyvorma" path="res://sound/samuelfjohanns-computer-processing-sound-effects-short-click-select-02-122133.mp3" id="2_3o7an"]
+[ext_resource type="AudioStream" uid="uid://bw3epgrlg7clm" path="res://sound/u_u4pf5h7zip-click-345983.mp3" id="3_y1wus"]
 
 [node name="global" type="Node2D" unique_id=1982151410]
 script = ExtResource("1_t7wwv")
+
+[node name="selection" type="AudioStreamPlayer" parent="." unique_id=1177480716]
+stream = ExtResource("2_3o7an")
+volume_db = 1.0
+
+[node name="click" type="AudioStreamPlayer" parent="." unique_id=1994793900]
+stream = ExtResource("3_y1wus")
+volume_db = 2.0

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cmclkvul32ovn"]
 
 [ext_resource type="Script" uid="uid://bqsfdf83v1ly" path="res://script/spells/left_to_right.gd" id="1_q632h"]
-
-[ext_resource type="Script" path="res://script/spells/attack_warning.gd" id="2_warning"]
+[ext_resource type="Script" uid="uid://bl6dr4ftlpaaf" path="res://script/spells/attack_warning.gd" id="2_warning"]
+[ext_resource type="AudioStream" uid="uid://bn31edm8fnwbv" path="res://sound/yodguard-spear_thrust-3-382407.mp3" id="3_kajqt"]
 
 [sub_resource type="Gradient" id="Gradient_m3gpv"]
 colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
@@ -42,17 +42,21 @@ position = Vector2(-14, 1)
 shape = SubResource("RectangleShape2D_ux1y0")
 
 [node name="warning_timer" type="Timer" parent="." unique_id=1265339001]
+process_callback = 0
 wait_time = 0.5
 one_shot = true
-process_callback = 0
 
 [node name="despawn_timer" type="Timer" parent="." unique_id=1230572986]
+process_callback = 0
 wait_time = 3.0
 one_shot = true
-process_callback = 0
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1017389591]
 target_position = Vector2(-208, 0)
+
+[node name="sound" type="AudioStreamPlayer" parent="." unique_id=555302798]
+stream = ExtResource("3_kajqt")
+volume_db = 2.0
 
 [connection signal="timeout" from="warning_timer" to="." method="_on_warning_timer_timeout"]
 [connection signal="timeout" from="despawn_timer" to="." method="_on_despawn_timer_timeout"]

@@ -3,8 +3,19 @@
 [ext_resource type="Script" uid="uid://bvngyt0iebba6" path="res://game_over.gd" id="1_mxr41"]
 [ext_resource type="FontFile" uid="uid://mabq0o06n8eq" path="res://fonts/CinzelDecorative-Bold.ttf" id="2_bc2bx"]
 
+[sub_resource type="Gradient" id="Gradient_mxr41"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ssvtb"]
+gradient = SubResource("Gradient_mxr41")
+fill_from = Vector2(1, 0)
+
 [node name="game_over" type="CanvasLayer" unique_id=1952855841]
 script = ExtResource("1_mxr41")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=211374918]
+offset_right = 1150.0
+offset_bottom = 646.0
+texture = SubResource("GradientTexture2D_ssvtb")
 
 [node name="Label" type="Label" parent="." unique_id=1440791877]
 offset_left = 279.0
@@ -22,7 +33,7 @@ offset_right = 712.0
 offset_bottom = 395.0
 theme_override_fonts/font = ExtResource("2_bc2bx")
 theme_override_font_sizes/font_size = 60
-text = "START"
+text = "RESTART"
 flat = true
 
 [node name="menu" type="Button" parent="." unique_id=997852394]

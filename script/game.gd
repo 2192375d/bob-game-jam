@@ -16,6 +16,7 @@ func on_hero_dead():
 	hero = $hero_spawner.spawn()
 	hero.threat_reader.arena_boundary = arena_boundary
 	hero.dead.connect(on_hero_dead)
+	$dead.play()
 	score += 1
 	$score.text = "HERO N°"  + str(score)
 

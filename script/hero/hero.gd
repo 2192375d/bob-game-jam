@@ -44,5 +44,6 @@ func hit_animation():
 	tween.tween_property($AnimatedSprite2D , "modulate" , Color.WHITE , 0.2)
 	$hp_bar.value = PV
 	$hp_bar.show()
+	$hit.play()
 	await get_tree().create_timer(1).timeout
 	$hp_bar.hide()

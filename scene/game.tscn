@@ -6,20 +6,17 @@
 [ext_resource type="PackedScene" uid="uid://cmclkvul32ovn" path="res://scene/spells/left_to_right.tscn" id="3_yq8tf"]
 [ext_resource type="Texture2D" uid="uid://ddyxslb6cdi83" path="res://asset/god/god_idle2.png" id="4_xlg7c"]
 [ext_resource type="PackedScene" uid="uid://drsvjnr28cp4v" path="res://scene/ghost.tscn" id="4_yq8tf"]
+[ext_resource type="Texture2D" uid="uid://dvuc1l572n3ex" path="res://asset/background.webp" id="5_5g16k"]
 [ext_resource type="Texture2D" uid="uid://6n5w4jxdcnwr" path="res://asset/god/god_idle3.png" id="5_qpk70"]
+[ext_resource type="Texture2D" uid="uid://ccgugqlwdrwqj" path="res://asset/250px-Chess_Board.svg.png" id="6_81276"]
 [ext_resource type="Script" uid="uid://d2ufvsmueda33" path="res://script/god.gd" id="6_xlg7c"]
 [ext_resource type="PackedScene" uid="uid://ywbockxl5s16" path="res://scene/spells_ui.tscn" id="7_qpk70"]
 [ext_resource type="PackedScene" uid="uid://b50sun5bssuy0" path="res://scene/hero_spawner.tscn" id="11_sng2h"]
 [ext_resource type="FontFile" uid="uid://i5p20frqicox" path="res://fonts/CinzelDecorative-Regular.ttf" id="11_ym5sv"]
-
-[sub_resource type="Gradient" id="Gradient_n4st5"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ssvtb"]
-gradient = SubResource("Gradient_n4st5")
+[ext_resource type="AudioStream" uid="uid://byis48v4by64e" path="res://sound/universfield-character-fall-impact-352287.mp3" id="12_sng2h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_arena"]
-size = Vector2(749, 308.5)
+size = Vector2(468, 318.65002)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s5msr"]
 animations = [{
@@ -55,13 +52,18 @@ saw_scene = ExtResource("3_yq8tf")
 ghost_scene = ExtResource("4_yq8tf")
 arena_boundary = NodePath("WorldArea/CollisionShape2D")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1731226613]
+offset_right = 1145.0
+offset_bottom = 652.0
+texture = ExtResource("5_5g16k")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=177255815]
 position = Vector2(576, 324)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1841477319]
-position = Vector2(533.5, 416.59998)
-scale = Vector2(2.9257813, 308.5)
-texture = SubResource("GradientTexture1D_ssvtb")
+position = Vector2(532.5, 419.5)
+scale = Vector2(1.9, 1.2600001)
+texture = ExtResource("6_81276")
 
 [node name="WorldArea" type="Area2D" parent="." unique_id=355849491]
 position = Vector2(533.5, 416.59998)
@@ -71,6 +73,7 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldArea" unique_id=620606968]
+position = Vector2(-0.5, 5.075012)
 shape = SubResource("RectangleShape2D_arena")
 
 [node name="elexir_timer" type="Timer" parent="." unique_id=845982383]
@@ -83,8 +86,7 @@ position = Vector2(530.50006, 132.6)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_s5msr")
 animation = &"IDLE"
-frame = 2
-frame_progress = 0.2909382
+frame_progress = 0.10668106
 script = ExtResource("6_xlg7c")
 
 [node name="spells_ui" parent="." unique_id=1390267683 instance=ExtResource("7_qpk70")]
@@ -116,6 +118,10 @@ offset_right = 1058.0
 offset_bottom = 603.0
 theme_override_fonts/font = ExtResource("11_ym5sv")
 text = "HERO N°"
+
+[node name="dead" type="AudioStreamPlayer" parent="." unique_id=2064378362]
+stream = ExtResource("12_sng2h")
+volume_db = 3.0
 
 [connection signal="timeout" from="elexir_timer" to="." method="_on_elexir_timer_timeout"]
 [connection signal="timeout" from="end_timer" to="." method="_on_end_timer_timeout"]

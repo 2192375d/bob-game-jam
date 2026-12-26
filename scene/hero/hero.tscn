@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://cn45850hrqlhi" path="res://asset/hero/hero_walk4.webp" id="16_cgkgo"]
 [ext_resource type="Texture2D" uid="uid://cmb1rq1bqrrm5" path="res://asset/hero/hero_walk5.webp" id="17_muqsc"]
 [ext_resource type="Texture2D" uid="uid://dqite5bfnlgnj" path="res://asset/hero/hero_walk6.webp" id="18_nq5if"]
+[ext_resource type="AudioStream" uid="uid://cbmgaxm8wx5qc" path="res://sound/virtual_vibes-thud-impact-sound-sfx-379990.mp3" id="19_m86vm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvtb"]
 size = Vector2(48, 70)
@@ -158,6 +159,10 @@ offset_top = -43.0
 offset_right = 25.0
 offset_bottom = -36.0
 show_percentage = false
+
+[node name="hit" type="AudioStreamPlayer" parent="." unique_id=1132701815]
+stream = ExtResource("19_m86vm")
+volume_db = 3.0
 
 [connection signal="area_entered" from="WorldArea" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="WorldArea" to="." method="_on_area_2d_body_entered"]

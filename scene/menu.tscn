@@ -1,20 +1,26 @@
 [gd_scene format=3 uid="uid://bnwcd2uvyfb33"]
 
 [ext_resource type="Script" uid="uid://dlo1wtnyljm7q" path="res://script/menu.gd" id="1_e5g8k"]
+[ext_resource type="Texture2D" uid="uid://dvuc1l572n3ex" path="res://asset/background.webp" id="2_15se8"]
 [ext_resource type="FontFile" uid="uid://mabq0o06n8eq" path="res://fonts/CinzelDecorative-Bold.ttf" id="2_bo06a"]
 [ext_resource type="FontFile" uid="uid://i5p20frqicox" path="res://fonts/CinzelDecorative-Regular.ttf" id="3_bo06a"]
 
 [node name="menu" type="CanvasLayer" unique_id=1911992654]
 script = ExtResource("1_e5g8k")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1106721784]
+offset_right = 1162.0
+offset_bottom = 649.0
+texture = ExtResource("2_15se8")
+
 [node name="Label" type="Label" parent="." unique_id=549354354]
-offset_left = 166.0
-offset_top = 52.0
-offset_right = 996.0
-offset_bottom = 181.0
+offset_left = 279.0
+offset_top = 58.0
+offset_right = 1109.0
+offset_bottom = 187.0
 theme_override_fonts/font = ExtResource("2_bo06a")
 theme_override_font_sizes/font_size = 70
-text = "I DON'T HAVE A TITLE"
+text = "Unorthodox"
 
 [node name="Button" type="Button" parent="." unique_id=1927066367]
 offset_left = 380.0

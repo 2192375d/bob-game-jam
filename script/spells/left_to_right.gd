@@ -20,6 +20,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_warning_timer_timeout() -> void:
+	$sound.play()
 	damage_shape.set_deferred("disabled" , false)
 	can_move = true
 	despawn_timer.start()

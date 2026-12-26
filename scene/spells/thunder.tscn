@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://beh2q3icepijw" path="res://asset/spells/thunder/god_attack_lightning5.webp" id="7_8jo3l"]
 [ext_resource type="Texture2D" uid="uid://bbkx57dexagvb" path="res://asset/spells/thunder/god_attack_lightning6.webp" id="8_b3q13"]
 [ext_resource type="Texture2D" uid="uid://d1nfwtdv43fdb" path="res://asset/spells/thunder/god_attack_lightning7.webp" id="9_6kxsq"]
+[ext_resource type="AudioStream" uid="uid://de5q6k3x87c42" path="res://sound/poorartistt-heavy-thunder-sound-effect-no-copyright-338980.mp3" id="10_8ptig"]
 
 [sub_resource type="Gradient" id="Gradient_oqol1"]
 colors = PackedColorArray(1, 0, 0, 0.44313726, 1, 0, 0, 0.48235294)
@@ -79,5 +80,9 @@ shape = SubResource("CircleShape2D_ssvtb")
 [node name="animation" type="AnimatedSprite2D" parent="." unique_id=1237738259]
 position = Vector2(0, -152)
 sprite_frames = SubResource("SpriteFrames_ssvtb")
+
+[node name="sound" type="AudioStreamPlayer" parent="." unique_id=1932762229]
+stream = ExtResource("10_8ptig")
+volume_db = 2.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

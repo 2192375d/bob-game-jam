@@ -14,7 +14,7 @@ func hoover(objet):
 		var tween = create_tween()
 		tween.set_trans(Tween.TRANS_BACK)
 		tween.tween_property(objet , "scale" ,Vector2(1.3, 1.3) , 0.1)
-		
+		$selection.play()
 func revers_hoover(objet):
 		var tween = create_tween()
 		tween.set_trans(Tween.TRANS_BACK)
@@ -26,3 +26,4 @@ func click(objet):
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(objet , "scale" ,Vector2(0.8, 0.8) , 0.2 )
 	tween.tween_property(objet , "scale" ,Vector2(1.3, 1.3) , 0.2 )
+	$click.play()
